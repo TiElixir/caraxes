@@ -257,7 +257,7 @@ File parse(const std::vector<std::uint8_t> &bytes) {
         } else {
           relocation.offset = u32(o);
           relocation.info = u32(o + 4);
-          relocation.type = relocation.info & 0xfU;
+          relocation.type = relocation.info & 0xffU;
           relocation.symbol_index = relocation.info >> 8;
           if (rela)
             relocation.addend = static_cast<std::int32_t>(u32(o + 8));
